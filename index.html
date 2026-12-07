@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nobubble: games, tools and a quiet place to watch</title>
+    <meta name="description" content="nobubble makes a browser game, a Windows mod loader and a streaming app. Beanoid, Toastie and Noir." />
+    <meta name="theme-color" content="#070708" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="nobubble: games, tools and a quiet place to watch" />
+    <meta property="og:description" content="Beanoid, Toastie and Noir, three projects by nobubble." />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script>
+      if ("IntersectionObserver" in window) document.documentElement.classList.add("js");
+    </script>
+    <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" defer></script>
+    <script src="assets/main.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="bubbles" data-bubbles aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="header">
+      <div class="shell header__inner">
+        <a class="brand" href="#top">
+          <img class="brand__avatar" src="assets/avatar.webp" width="160" height="160" alt="nobubble's GitHub avatar" />
+          <span>nobubble</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a class="nav__ext" href="https://github.com/no-bubble" target="_blank" rel="noopener">
+            GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+        <section class="hero shell">
+          <h1>
+          <span class="line"><span>I make games,</span></span>
+          <span class="line"><span>tools and a <em>quiet</em></span></span>
+          <span class="line"><span>place to watch.</span></span>
+        </h1>
+
+          <div class="hero__foot">
+            <p class="lede" data-reveal style="--d: 0.35s">
+              Three things I built and still run.
+            </p>
+            <a class="arrow-link" href="#work" data-reveal style="--d: 0.45s">
+              See the work
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </a>
+          </div>
+        </section>
+
+      <section id="work" class="work shell" aria-labelledby="work-title">
+        <div class="chapter" data-reveal>
+          <h2 class="chapter__label" id="work-title">Work</h2>
+        </div>
+
+        <div class="plates">
+          <a class="plate" href="https://beanoid.github.io" target="_blank" rel="noopener">
+            <div class="plate__text">
+              <p class="plate__kind">Browser game</p>
+              <h3 class="plate__title">Beanoid</h3>
+              <p class="plate__desc">A fast arena shooter you can jump into from a tab.</p>
+              <span class="plate__open">
+                Open project
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </span>
+            </div>
+            <div class="plate__media" data-tilt data-parallax>
+              <img
+                src="assets/projects/beanoid.webp"
+                width="1200"
+                height="630"
+                alt="Beanoid: a crowned bean and a bean in a cap in a grid arena."
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+          </a>
+
+          <a class="plate" href="https://toastieloader.github.io" target="_blank" rel="noopener">
+            <div class="plate__text">
+              <p class="plate__kind">Mod loader</p>
+              <h3 class="plate__title">Toastie</h3>
+              <p class="plate__desc">Adds mods to Toast Flipper without touching your game files.</p>
+              <span class="plate__open">
+                Open project
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </span>
+            </div>
+            <div class="plate__media" data-tilt data-parallax>
+              <img
+                src="assets/projects/toastie.webp"
+                width="1200"
+                height="630"
+                alt="Toastie: the toast and wordmark logo."
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </a>
+
+          <a class="plate" href="https://noirtv.github.io" target="_blank" rel="noopener">
+            <div class="plate__text">
+              <p class="plate__kind">Streaming</p>
+              <h3 class="plate__title">Noir</h3>
+              <p class="plate__desc">A private screening room for anime, series and films. Sign in to watch.</p>
+              <span class="plate__open">
+                Open project
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </span>
+            </div>
+            <div class="plate__media" data-tilt data-parallax>
+              <img
+                src="assets/projects/noir.webp"
+                width="1200"
+                height="630"
+                alt="Noir: the wordmark over a darkened still."
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section id="about" class="about shell" aria-labelledby="about-title">
+        <div class="about__screen">
+          <div class="chapter" data-reveal>
+            <h2 class="chapter__label" id="about-title">About</h2>
+          </div>
+
+          <div class="about__grid">
+            <div class="about__lead">
+              <p class="about__pitch">I'm nobubble.</p>
+              <p class="about__where">17, in Germany.</p>
+              <a class="arrow-link" href="https://github.com/no-bubble" target="_blank" rel="noopener">
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="about__body">
+              <p>
+                I've been building software for three or four years, mostly by breaking things and fixing them again.
+                It started with small things I wanted to exist and could not find anywhere, and it has stayed that
+                way: I build what I am missing, then I keep it running.
+              </p>
+              <p>
+                I work alone and keep the scope small. A feature only goes in if I can carry it afterwards, and if
+                something does not need an account or a server, it does not get one.
+              </p>
+              <p>
+                Outside of code I'm playing something, editing images or design work, or listening to music. It stays
+                a hobby I take seriously.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="games" class="games-page shell" aria-labelledby="games-title">
+        <div class="games__screen">
+          <div class="chapter" data-reveal>
+            <h2 class="chapter__label" id="games-title">Where the time went</h2>
+          </div>
+
+          <div class="games__body">
+            <div class="games__scroll" data-scroll data-lenis-prevent tabindex="0">
+              <svg class="games__tree" width="100%" height="1" aria-hidden="true" focusable="false">
+                <path class="games__tree-line" fill="none"></path>
+                <path class="games__tree-fill" fill="none"></path>
+                <circle class="games__tree-tip" r="3"></circle>
+              </svg>
+                <ul class="games__list" data-scroll data-lenis-prevent tabindex="0" aria-label="Games">
+                <li class="game">
+                  <img class="game__art" src="assets/games/full/geometry-dash.jpg" alt="" loading="lazy" decoding="async">
+                  <div class="game__text">
+                    <p class="game__name">Geometry Dash</p>
+                    <p class="game__why">I play it because it is one button and the music does the rest.</p>
+                  </div>
+                </li>
+                <li class="game">
+                  <img class="game__art" src="assets/games/full/among-us.jpg" alt="" loading="lazy" decoding="async">
+                  <div class="game__text">
+                    <p class="game__name">Among Us</p>
+                    <p class="game__why">I keep coming back for the lying, not the tasks.</p>
+                  </div>
+                </li>
+                <li class="game">
+                  <img class="game__art" src="assets/games/full/toast-flipper.jpg" alt="" loading="lazy" decoding="async">
+                  <div class="game__text">
+                    <p class="game__name">Toast Flipper</p>
+                    <p class="game__why">I played it because it was silly and quick, and it led me to the loader.</p>
+                  </div>
+                </li>
+                <li class="game">
+                  <img class="game__art" src="assets/games/full/just-shapes-and-beats.jpg" alt="" loading="lazy" decoding="async">
+                  <div class="game__text">
+                    <p class="game__name">Just Shapes &amp; Beats</p>
+                    <p class="game__why">I play it because the music is the level.</p>
+                  </div>
+                </li>
+                <li class="game">
+                  <img class="game__art" src="assets/games/full/miside-demo.jpg" alt="" loading="lazy" decoding="async">
+                  <div class="game__text">
+                    <p class="game__name">MiSide</p>
+                    <p class="game__why">I played it because it pretends to be cute and then is not.</p>
+                  </div>
+                </li>
+                <li class="game">
+                  <img class="game__art" src="assets/games/full/repo.jpg" alt="" loading="lazy" decoding="async">
+                  <div class="game__text">
+                    <p class="game__name">R.E.P.O.</p>
+                    <p class="game__why">I keep playing it because carrying a lamp upstairs while something hunts you is funny.</p>
+                  </div>
+                </li>
+                </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer__inner">
+        <span>&copy; <span data-year>2026</span> nobubble</span>
+      </div>
+    </footer>
+  </body>
+</html>
