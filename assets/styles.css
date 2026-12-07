@@ -597,6 +597,18 @@ h1 em {
   gap: clamp(24px, 3.2vh, 36px);
 }
 
+.about__portrait {
+  display: block;
+  width: clamp(112px, 12vw, 152px);
+  margin: 0 0 clamp(18px, 2.4vh, 28px);
+}
+
+.about__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .about__pitch {
   max-width: 12ch;
   margin: 0;
