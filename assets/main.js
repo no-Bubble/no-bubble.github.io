@@ -11,6 +11,24 @@
   var sections = [].slice.call(document.querySelectorAll(".hero, .work, .about__screen, .games__screen"));
   var parallax = [].slice.call(document.querySelectorAll("[data-parallax]"));
   var lastY = 0;
+  var nearTop = false;
+
+  /* Pointer at the top edge ------------------------------------------------- */
+
+  if (header && finePointer.matches) {
+    document.addEventListener(
+      "mousemove",
+      function (event) {
+        if (event.clientY <= 96) {
+          nearTop = true;
+          header.classList.remove("is-hidden");
+        } else if (event.clientY > 140) {
+          nearTop = false;
+        }
+      },
+      { passive: true }
+    );
+  }
 
   /* Bubbles --------------------------------------------------------------- */
 
@@ -77,7 +95,8 @@
     if (progress) progress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
 
     if (header && !reduced.matches) {
-      if (y > 160 && y > lastY + 6) header.classList.add("is-hidden");
+      // The pointer resting near the top edge keeps the bar where it is.
+      if (y > 160 && y > lastY + 6 && !nearTop) header.classList.add("is-hidden");
       else if (y < lastY - 6 || y < 90) header.classList.remove("is-hidden");
     }
 

@@ -191,6 +191,15 @@ html {
   transform: translateY(-101%);
 }
 
+/* Keyboard focus always brings the bar back, whichever way it was hidden. */
+.header:focus-within {
+  transform: translateY(0);
+}
+
+.brand picture {
+  display: flex;
+}
+
 /* Scroll progress --------------------------------------------------------- */
 
 .progress {
