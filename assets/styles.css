@@ -235,11 +235,10 @@ html {
 }
 
 .brand__avatar {
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  object-fit: cover;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  object-fit: contain;
   transition: transform 0.35s var(--ease-out);
 }
 
