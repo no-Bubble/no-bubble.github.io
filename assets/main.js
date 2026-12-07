@@ -15,19 +15,17 @@
 
   /* Pointer at the top edge ------------------------------------------------- */
 
-  if (header && finePointer.matches) {
-    document.addEventListener(
-      "mousemove",
-      function (event) {
-        if (event.clientY <= 96) {
-          nearTop = true;
-          header.classList.remove("is-hidden");
-        } else if (event.clientY > 140) {
-          nearTop = false;
-        }
-      },
-      { passive: true }
-    );
+  if (header) {
+    var readPointer = function (event) {
+      if (event.clientY <= 120) {
+        nearTop = true;
+        header.classList.remove("is-hidden");
+      } else if (event.clientY > 180) {
+        nearTop = false;
+      }
+    };
+    if (window.PointerEvent) document.addEventListener("pointermove", readPointer, { passive: true });
+    else document.addEventListener("mousemove", readPointer, { passive: true });
   }
 
   /* Bubbles --------------------------------------------------------------- */
