@@ -2,3 +2,6 @@
 Thumbs.db
 desktop.ini
 *.log
+
+# downloaded assets, never deployed
+nobubble-avatar-decoration.png
