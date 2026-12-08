@@ -2,6 +2,7 @@
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var mobile = window.matchMedia("(max-width: 860px)");
 
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -16,16 +17,33 @@
   /* Pointer at the top edge ------------------------------------------------- */
 
   if (header) {
+    var nearTopTimer = 0;
     var readPointer = function (event) {
-      if (event.clientY <= 120) {
-        nearTop = true;
-        header.classList.remove("is-hidden");
+      if (event.pointerType === "touch") {
+        // A finger only rests on the top strip for a moment.
+        window.clearTimeout(nearTopTimer);
+        if (event.clientY > 180) nearTop = false;
       } else if (event.clientY > 180) {
         nearTop = false;
       }
+
+      if (event.clientY <= 120) {
+        nearTop = true;
+        header.classList.remove("is-hidden");
+        if (event.pointerType === "touch") {
+          nearTopTimer = window.setTimeout(function () {
+            nearTop = false;
+          }, 1400);
+        }
+      }
     };
-    if (window.PointerEvent) document.addEventListener("pointermove", readPointer, { passive: true });
-    else document.addEventListener("mousemove", readPointer, { passive: true });
+    if (window.PointerEvent) {
+      // Tap or drag at the top edge brings the bar back on a phone too.
+      document.addEventListener("pointerdown", readPointer, { passive: true });
+      document.addEventListener("pointermove", readPointer, { passive: true });
+    } else {
+      document.addEventListener("mousemove", readPointer, { passive: true });
+    }
   }
 
   /* Bubbles --------------------------------------------------------------- */
@@ -75,8 +93,13 @@
     items.forEach(function (el) {
       observer.observe(el);
     });
-    // Failsafe: content is never left invisible.
-    window.setTimeout(revealAll, 4000);
+    // Failsafe: anything already on screen is never left invisible, but the
+    // sections further down still get to animate when they arrive.
+    window.setTimeout(function () {
+      items.forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.95) el.classList.add("is-in");
+      });
+    }, 1600);
   }
 
   /* Scroll-driven motion -------------------------------------------------- */
@@ -102,8 +125,13 @@
 
     if (reduced.matches) return;
 
-    // A section fades out over the screen it takes to leave the top.
+    // A section fades out over the screen it takes to leave the top. Taller
+    // sections keep their content: on a phone they run for more than a screen.
     sections.forEach(function (section) {
+      if (section.getBoundingClientRect().height > window.innerHeight * 1.02) {
+        section.style.setProperty("--out", "0");
+        return;
+      }
       var out = (y - section.offsetTop) / window.innerHeight;
       section.style.setProperty("--out", (out < 0 ? 0 : out > 1 ? 1 : out).toFixed(3));
     });
@@ -155,23 +183,43 @@
     // One point per card, on the edge facing the middle, so the line zigzags.
     // The turns are rounded off, which is what makes it read as a branch.
     function shape() {
+      // Measure with the reveal translation removed, so the branch meets the
+      // covers where they settle rather than where they start.
+      list.classList.add("is-measuring");
+
       var box = scroller.getBoundingClientRect();
       var offset = scroller.scrollTop;
       var cards = list.children;
       var points = [];
+      var spine = mobile.matches;
 
       for (var i = 0; i < cards.length; i++) {
         var card = cards[i];
         var art = card.querySelector(".game__art");
         var rect = art.getBoundingClientRect();
-        // The branch meets each cover at the middle of its inner edge.
-        points.push({
-          x: (i % 2 === 0 ? rect.right : rect.left) - box.left,
-          y: rect.top - box.top + offset + rect.height / 2
-        });
+        var last = i === cards.length - 1;
+
+        if (spine) {
+          // Stacked on a phone, the cards share one edge, so the branch is a
+          // straight spine from the first cover down to the last.
+          var frame = card.getBoundingClientRect();
+          points.push({
+            x: frame.left - box.left + 12,
+            y: (i === 0 ? rect.top : last ? rect.bottom : rect.top) - box.top + offset
+          });
+        } else {
+          // The branch meets each cover at the middle of its inner edge.
+          points.push({
+            x: (i % 2 === 0 ? rect.right : rect.left) - box.left,
+            y: rect.top - box.top + offset + rect.height / 2
+          });
+        }
       }
 
-      if (!points.length) return;
+      if (!points.length) {
+        list.classList.remove("is-measuring");
+        return;
+      }
 
       // A straight leg between covers with the corners softened just enough to
       // look drawn, which is what gives the branch its zigzag.
@@ -200,6 +248,8 @@
         }
       }
 
+      list.classList.remove("is-measuring");
+
       tree.setAttribute("height", String(scroller.scrollHeight));
       line.setAttribute("d", d);
       fill.setAttribute("d", d);
@@ -211,8 +261,20 @@
 
     function paint() {
       if (!length) return;
-      var max = travel();
-      var p = max > 0 ? Math.min(1, Math.max(0, now / max)) : 1;
+      var p;
+
+      if (mobile.matches) {
+        // On a phone the list moves with the page, so the page position draws
+        // the branch, completing as the list passes the bottom of the screen.
+        var box = scroller.getBoundingClientRect();
+        var vh = window.innerHeight || 1;
+        var drawn = vh * 0.9 - box.top;
+        p = box.height > 0 ? Math.min(1, Math.max(0, drawn / box.height)) : 1;
+      } else {
+        var max = travel();
+        p = max > 0 ? Math.min(1, Math.max(0, now / max)) : 1;
+      }
+
       fill.style.strokeDashoffset = (length * (1 - p)).toFixed(2);
 
       var point = fill.getPointAtLength(length * p);
@@ -240,7 +302,7 @@
     }
 
     scroller.addEventListener("wheel", function (event) {
-      if (!event.deltaY) return;
+      if (!event.deltaY || mobile.matches) return;
 
       var max = travel();
       var ceiling = now <= 0.5 && goal <= 0.5;
@@ -263,6 +325,33 @@
       if (Math.abs(pos - now) <= 1) return;
       now = goal = pos;
       paint();
+    }, { passive: true });
+
+    // Each card arrives as it enters the screen, on its own.
+    var cards = [].slice.call(list.children);
+
+    if (!("IntersectionObserver" in window) || calm) {
+      cards.forEach(function (card) {
+        card.classList.add("is-in");
+      });
+    } else {
+      var cardObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            cardObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
+      );
+      cards.forEach(function (card) {
+        cardObserver.observe(card);
+      });
+    }
+
+    window.addEventListener("scroll", function () {
+      if (mobile.matches) paint();
     }, { passive: true });
 
     window.addEventListener("resize", shape);
